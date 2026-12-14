@@ -5,8 +5,9 @@ while. The default is 10 minutes.
 
 - **Idle** means no print running or paused, and both heater targets at 0
 - The light comes back on when a print starts, at the brightness it had
-- Tapping the printer's screen turns it back on and restarts the timer. This
-  needs [k1-screen-mirror](https://github.com/BrianLima/k1-screen-mirror)
+- Tapping the printer's screen, or its copy in Fluidd, turns the light back on
+  and restarts the timer. This needs
+  [k1-screen-mirror](https://github.com/BrianLima/k1-screen-mirror)
 - If you turned the light off yourself, it stays off
 
 ## Requirements
