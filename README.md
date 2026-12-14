@@ -28,13 +28,12 @@ Run these from your computer, in this folder:
 
 ```sh
 ssh root@<printer-ip> "mkdir -p /usr/data/k1-lights-off"
-scp -O led_idle.cfg install.sh root@<printer-ip>:/usr/data/k1-lights-off/
+scp -O led_idle.cfg install.sh uninstall.sh root@<printer-ip>:/usr/data/k1-lights-off/
 ssh root@<printer-ip> "sh /usr/data/k1-lights-off/install.sh"
 ```
 
 The installer stops if the printer isn't idle or has unsaved config changes. It
-backs up `printer.cfg`, restarts Klipper, and restores the old config if Klipper
-doesn't start.
+restarts Klipper, and restores the old config if Klipper doesn't start.
 
 ## Use
 
@@ -55,8 +54,19 @@ Send these from the Fluidd console:
 
 ## Uninstall
 
-Remove the `[include led_idle.cfg]` line from `printer.cfg`, delete
-`led_idle.cfg`, then run `FIRMWARE_RESTART`.
+```sh
+ssh root@<printer-ip> "sh /usr/data/k1-lights-off/uninstall.sh"
+```
+
+This removes the include from `printer.cfg`, `led_idle.cfg` and its backups, the
+saved timeout, and the `/usr/data/k1-lights-off` folder. Your other config
+changes are kept. It has the same checks as the installer, and puts everything
+back if Klipper doesn't start.
+
+Earlier versions left a `printer.cfg.bak-<date>` file. The uninstaller lists
+these instead of deleting them, because other tools use the same kind of name.
+
+If you deleted the folder, copy it to the printer again first.
 
 ## License
 

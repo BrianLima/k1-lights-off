@@ -49,7 +49,6 @@ if ! grep -qE '^\[include led_idle\.cfg\]' "$CFG/printer.cfg"; then
         "$CFG/printer.cfg.bak-$STAMP" > "$CFG/printer.cfg" \
         || { restore; fail "couldn't edit printer.cfg"; }
 fi
-echo "Backup: $CFG/printer.cfg.bak-$STAMP"
 [ -z "$NO_RESTART" ] || { echo "Files installed, Klipper not restarted"; exit 0; }
 
 restart() {
@@ -67,5 +66,13 @@ if ! restart; then
     restore
     restart
     fail "Klipper did not start with the new config, so the old one was restored"
+fi
+rm -f "$CFG/printer.cfg.bak-$STAMP"
+if [ -f "$CFG/led_idle.cfg.bak-$STAMP" ]; then
+    if cmp -s "$CFG/led_idle.cfg.bak-$STAMP" "$CFG/led_idle.cfg"; then
+        rm -f "$CFG/led_idle.cfg.bak-$STAMP"
+    else
+        echo "Your previous led_idle.cfg was different: $CFG/led_idle.cfg.bak-$STAMP"
+    fi
 fi
 echo "Installed. Klipper is ready."
