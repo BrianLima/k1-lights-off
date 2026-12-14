@@ -52,8 +52,6 @@ Send these from the Fluidd console:
   light off. To turn it back on, tap anywhere except the bulb button
 - The timer checks every 15 seconds, so it may miss the light being switched off
   and on faster than that
-- Turning the light back on when a print starts has only been checked in a
-  simulation
 
 ## Uninstall
 
