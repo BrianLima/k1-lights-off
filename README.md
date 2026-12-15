@@ -4,7 +4,8 @@ Turns a Creality K1's chamber light off when the printer has been idle for a
 while. The default is 10 minutes.
 
 - **Idle** means no print running or paused, and both heater targets at 0
-- The light comes back on when a print starts, at the brightness it had
+- The light comes back on as soon as a print is started, at the brightness it
+  had
 - Tapping the printer's screen, or its copy in Fluidd, turns the light back on
   and restarts the timer. This needs
   [k1-screen-mirror](https://github.com/BrianLima/k1-screen-mirror)
@@ -46,6 +47,9 @@ Send these from the Fluidd console:
 | `LED_IDLE_TIMEOUT MINUTES=0` | Turns the feature off |
 
 ## Limitations
+
+- It adds a `SDCARD_PRINT_FILE` macro that turns the light on and then starts
+  the print. Klipper won't start if another macro with that name exists
 
 - The printer's screen still shows the bulb as on after the timer turns the
   light off. To turn it back on, tap anywhere except the bulb button
